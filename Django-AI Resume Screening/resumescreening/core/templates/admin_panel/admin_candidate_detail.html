@@ -1,0 +1,23 @@
+{% extends 'admin_panel/admin_base.html' %}
+{% block content %}
+
+<h2>{{ candidate.name }}</h2>
+<p><strong>Email:</strong> {{ candidate.email }}</p>
+<p><strong>Job Role:</strong> {{ candidate.job_role }}</p>
+<p><strong>Score:</strong> {{ candidate.score|floatformat:2 }}%</p>
+
+<hr>
+
+<h4>Extracted Text</h4>
+<div class="border p-3" style="white-space:pre-wrap;">
+    {{ candidate.extracted_text }}
+</div>
+
+<hr>
+
+<a href="mailto:{{ candidate.email }}?subject=Regarding your application - {{ candidate.job_role }}"
+   class="btn btn-success">Send Email</a>
+
+<a href="/admin-dashboard/" class="btn btn-secondary">Back</a>
+
+{% endblock %}

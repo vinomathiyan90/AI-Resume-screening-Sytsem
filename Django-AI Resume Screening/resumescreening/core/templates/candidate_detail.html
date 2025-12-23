@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <h2 class="fw-bold mb-3">{{ candidate.name }}</h2>
+
+    <p><strong>Email:</strong> {{ candidate.email }}</p>
+    <p><strong>Applied For:</strong> {{ candidate.job_role }}</p>
+
+    {% if user.is_staff %}
+        <p><strong>Uploaded By:</strong> {{ candidate.user.username }}</p>
+    {% endif %}
+
+    <hr>
+
+    <h4 class="fw-bold">Score:</h4>
+    {% if candidate.score %}
+        <span class="badge bg-primary" style="font-size: 20px;">
+            {{ candidate.score|floatformat:2 }}%
+        </span>
+    {% else %}
+        <p class="text-danger">Score not generated</p>
+    {% endif %}
+
+    <hr>
+
+    <h4 class="fw-bold">Extracted Resume Text:</h4>
+    <div class="border rounded p-3 bg-light" style="white-space:pre-wrap;">
+        {{ candidate.extracted_text }}
+    </div>
+
+    <hr>
+
+    {% if user.is_staff %}
+    <a href="mailto:{{ candidate.email }}?subject=Regarding Your Resume&body=Your resume was reviewed."
+       class="btn btn-success mt-3">
+       Send Email
+    </a>
+
+    <a href="/admin-dashboard/" class="btn btn-secondary mt-3">
+        Back
+    </a>
+
+    {% else %}
+    <a href="/candidates/" class="btn btn-secondary mt-3">
+        Back
+    </a>
+    {% endif %}
+
+</div>
+
+{% endblock %}

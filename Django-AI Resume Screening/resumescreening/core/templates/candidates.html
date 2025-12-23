@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="fw-bold mb-4">Candidates Dashboard</h2>
+
+<!-- ================== SEARCH + FILTER BAR ================== -->
+<form method="GET" class="row mb-4">
+
+    <div class="col-md-4">
+        <input type="text" name="q" value="{{ search_query }}" class="form-control" placeholder="Search by name">
+    </div>
+
+    <div class="col-md-4">
+        <select name="role" class="form-control">
+            <option value="">Filter by Job Role</option>
+            <option value="Python Developer">Python Developer</option>
+            <option value="Web Developer">Web Developer</option>
+            <option value="Full Stack Developer">Full Stack Developer</option>
+            <option value="Data Analyst">Data Analyst</option>
+        </select>
+    </div>
+
+    <div class="col-md-4">
+        <button class="btn btn-primary">Apply</button>
+        <a href="/candidates" class="btn btn-outline-dark ms-2">Reset</a>
+    </div>
+
+</form>
+<!-- ========================================================= -->
+
+<div class="row">
+    {% for c in candidates %}
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm p-3">
+
+            <div class="d-flex align-items-center">
+                <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+                     width="60" class="me-3">
+
+                <div>
+                    <h5 class="fw-bold">{{ c.name }}</h5>
+                    <p class="text-muted mb-0">{{ c.email }}</p>
+                    <p class="small text-secondary">{{ c.job_role }}</p>
+                </div>
+            </div>
+
+            <hr>
+
+            <p><strong>Score:</strong>
+                {% if c.score %}
+                    {{ c.score|floatformat:2 }}%
+                {% else %}
+                    <span class="text-danger">Not Scored</span>
+                {% endif %}
+            </p>
+
+            <a href="/candidate/{{ c.id }}" class="btn btn-primary btn-sm w-100">
+                View Details
+            </a>
+
+        </div>
+    </div>
+    {% empty %}
+    <p>No candidates uploaded yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

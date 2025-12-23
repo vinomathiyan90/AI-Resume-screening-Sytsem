@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row align-items-center mt-5">
+    <div class="col-md-6">
+        <h1 class="fw-bold">Automated Resume Screening System</h1>
+        <p class="lead mt-3">
+            Upload resumes, analyze candidates, and shortlist instantly using AI.
+            Our system extracts skills, experience, and calculates a match score.
+        </p>
+        <a href="/upload" class="btn btn-primary btn-lg mt-3">Upload Resume</a>
+        <a href="/candidates" class="btn btn-outline-dark btn-lg mt-3 ms-2">View Candidates</a>
+    </div>
+
+    <div class="col-md-6 text-center">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135692.png" width="280">
+    </div>
+</div>
+
+<hr class="mt-5">
+
+<h3 class="fw-bold">Why Choose ResumeAI?</h3>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm p-3">
+            <h5 class="fw-bold">⚡ Fast Screening</h5>
+            <p>Screen 100+ resumes within seconds using automated text extraction.</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm p-3">
+            <h5 class="fw-bold">🤖 AI Powered</h5>
+            <p>AI compares resumes with job descriptions and gives a match score.</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm p-3">
+            <h5 class="fw-bold">📊 Smart Dashboard</h5>
+            <p>All uploaded resumes appear in a structured candidates dashboard.</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
